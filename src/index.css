@@ -1,0 +1,315 @@
+/* Main CSS for Immersive Soft Surrealism & Dreamcore Portfolio */
+
+:root {
+  /* Color Palette - HSL values for premium glowing styling */
+  --bg-deep: #05050f;
+  --text-primary: #e2e8f0;
+  --text-muted: #94a3b8;
+  
+  --color-lavender: hsla(260, 60%, 75%, 1);
+  --color-cyan: hsla(180, 100%, 50%, 1);
+  --color-emerald: hsla(145, 60%, 50%, 1);
+  --color-gold: hsla(45, 100%, 50%, 1);
+  --color-peach: hsla(20, 90%, 75%, 1);
+  
+  --glow-lavender: 0 0 20px hsla(260, 60%, 75%, 0.4);
+  --glow-cyan: 0 0 20px hsla(180, 100%, 50%, 0.4);
+  --glow-emerald: 0 0 20px hsla(145, 60%, 50%, 0.4);
+  --glow-gold: 0 0 20px hsla(45, 100%, 50%, 0.4);
+
+  /* Glassmorphism settings */
+  --glass-bg: rgba(10, 10, 25, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shine: rgba(255, 255, 255, 0.03);
+  
+  /* Fonts */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  font-size: 16px;
+  color-scheme: dark;
+}
+
+/* Reset & Global styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none !important; /* Custom cursor is enabled globally */
+}
+
+html, body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scroll settings (Lenis) */
+html.lenis {
+  height: auto;
+}
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis-stopped {
+  overflow: hidden;
+}
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.1;
+}
+
+p, span, li, button, input {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* Base Layout */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ambient Dreamcore Aura Background */
+.aurora-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at 10% 20%, hsla(260, 60%, 15%, 0.4) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, hsla(180, 80%, 12%, 0.4) 0%, transparent 45%),
+    radial-gradient(circle at 50% 80%, hsla(145, 60%, 12%, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 85%, hsla(20, 80%, 12%, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 20% 70%, hsla(45, 70%, 10%, 0.2) 0%, transparent 35%);
+  filter: blur(80px);
+  animation: aurora-shift 30s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-shift {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate(2vw, -3vh);
+  }
+  100% {
+    transform: scale(0.95) translate(-2vw, 3vh);
+  }
+}
+
+/* Scanline and Noise Overlay inspired by retro HUD */
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 4px, 3px 100%;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  transition: 0.5s;
+  pointer-events: none;
+}
+
+.glass-panel:hover::before {
+  left: 100%;
+}
+
+/* Hover glow outlines */
+.glow-border-lavender:hover {
+  border-color: var(--color-lavender);
+  box-shadow: var(--glow-lavender), inset 0 0 15px rgba(195, 177, 225, 0.1);
+}
+.glow-border-cyan:hover {
+  border-color: var(--color-cyan);
+  box-shadow: var(--glow-cyan), inset 0 0 15px rgba(0, 255, 255, 0.1);
+}
+.glow-border-emerald:hover {
+  border-color: var(--color-emerald);
+  box-shadow: var(--glow-emerald), inset 0 0 15px rgba(80, 200, 120, 0.1);
+}
+.glow-border-gold:hover {
+  border-color: var(--color-gold);
+  box-shadow: var(--glow-gold), inset 0 0 15px rgba(255, 215, 0, 0.1);
+}
+.glow-border-peach:hover {
+  border-color: var(--color-peach);
+  box-shadow: 0 0 20px hsla(20, 90%, 75%, 0.4), inset 0 0 15px rgba(255, 203, 164, 0.1);
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020207;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(195, 177, 225, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lavender);
+  box-shadow: var(--glow-lavender);
+}
+
+/* Call of Duty / GTA style HUD accents */
+.hud-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--color-cyan);
+  border-style: solid;
+  pointer-events: none;
+  opacity: 0.7;
+}
+.hud-corner.tl { top: 6px; left: 6px; border-width: 1px 0 0 1px; }
+.hud-corner.tr { top: 6px; right: 6px; border-width: 1px 1px 0 0; }
+.hud-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 1px 1px; }
+.hud-corner.br { bottom: 6px; right: 6px; border-width: 0 1px 1px 0; }
+
+.hud-crosshair {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hud-crosshair::before, .hud-crosshair::after {
+  content: '';
+  position: absolute;
+  background-color: var(--color-cyan);
+  opacity: 0.5;
+}
+.hud-crosshair::before { width: 12px; height: 1px; }
+.hud-crosshair::after { width: 1px; height: 12px; }
+
+/* GTA Mission Marker Glow */
+.mission-marker {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--color-lavender);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--color-lavender);
+  position: relative;
+  margin-right: 8px;
+}
+.mission-marker::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border: 1px solid var(--color-lavender);
+  border-radius: 50%;
+  animation: pulse-ring 1.8s cubic-bezier(0.215, 0.610, 0.355, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Glass Buttons */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  padding: 10px 24px;
+  border-radius: 30px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-lavender);
+  box-shadow: 0 0 15px rgba(195, 177, 225, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-glass:active {
+  transform: translateY(0);
+}
+
+/* Sections Structure */
+section {
+  padding: 100px 8%;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 60px 5%;
+  }
+}
